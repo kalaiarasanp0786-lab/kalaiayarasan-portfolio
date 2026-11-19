@@ -42,7 +42,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0F172A] text-white selection:bg-[#10B981]/30 selection:text-white">
+    <div className="min-h-screen bg-[#F8FBFC] text-[#063B3B] selection:bg-[#A7D8C9]/50 selection:text-[#063B3B]">
       <ParticleCanvas />
       <Navbar activeSection={activeSection} onNavigate={scrollToSection} />
       <main>

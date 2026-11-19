@@ -47,7 +47,7 @@ export const ParticleCanvas: React.FC = () => {
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.translate(x, y);
-      ctx.strokeStyle = '#10B981';
+      ctx.strokeStyle = '#087F68';
       ctx.lineWidth = 1;
 
       if (type === 0) {
@@ -67,7 +67,7 @@ export const ParticleCanvas: React.FC = () => {
         // Atom
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.25, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(16,185,129,0.6)';
+        ctx.fillStyle = 'rgba(6,59,59,0.55)';
         ctx.fill();
         for (let i = 0; i < 3; i++) {
           ctx.save();
@@ -81,7 +81,7 @@ export const ParticleCanvas: React.FC = () => {
         // DNA base pair
         ctx.beginPath();
         ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(52,211,153,0.5)';
+        ctx.fillStyle = 'rgba(8,127,104,0.55)';
         ctx.fill();
         ctx.beginPath();
         ctx.moveTo(-r, 0);
@@ -116,19 +116,19 @@ export const ParticleCanvas: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(x1, yy, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#10B981';
+        ctx.fillStyle = '#063B3B';
         ctx.fill();
 
         ctx.beginPath();
         ctx.arc(x2, yy, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#34D399';
+        ctx.fillStyle = '#087F68';
         ctx.fill();
 
         if (Math.round(y / step) % 3 === 0) {
           ctx.beginPath();
           ctx.moveTo(x1, yy);
           ctx.lineTo(x2, yy);
-          ctx.strokeStyle = 'rgba(16,185,129,0.35)';
+          ctx.strokeStyle = 'rgba(8,127,104,0.35)';
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -141,7 +141,7 @@ export const ParticleCanvas: React.FC = () => {
         if (y === 0) ctx.moveTo(x1, yOff);
         else ctx.lineTo(x1, yOff + y);
       }
-      ctx.strokeStyle = 'rgba(16,185,129,0.25)';
+      ctx.strokeStyle = 'rgba(6,59,59,0.22)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -152,7 +152,7 @@ export const ParticleCanvas: React.FC = () => {
         if (y === 0) ctx.moveTo(x2, yOff);
         else ctx.lineTo(x2, yOff + y);
       }
-      ctx.strokeStyle = 'rgba(52,211,153,0.2)';
+      ctx.strokeStyle = 'rgba(8,127,104,0.22)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
       ctx.restore();
@@ -162,11 +162,11 @@ export const ParticleCanvas: React.FC = () => {
       ctx.clearRect(0, 0, width, height);
       time += 0.012;
 
-      drawDNA(60, 0, height, 28, 0.6, 0.07);
-      drawDNA(width - 60, 0, height, 28, 0.6, 0.07);
+      drawDNA(60, 0, height, 28, 0.6, 0.11);
+      drawDNA(width - 60, 0, height, 28, 0.6, 0.11);
       if (width > 900) {
-        drawDNA(width * 0.25, 0, height, 20, 0.5, 0.04);
-        drawDNA(width * 0.75, 0, height, 20, 0.5, 0.04);
+        drawDNA(width * 0.25, 0, height, 20, 0.5, 0.06);
+        drawDNA(width * 0.75, 0, height, 20, 0.5, 0.06);
       }
 
       molecules.forEach((m) => {
@@ -176,7 +176,7 @@ export const ParticleCanvas: React.FC = () => {
         if (m.x > width + 50) m.x = -50;
         if (m.y < -50) m.y = height + 50;
         if (m.y > height + 50) m.y = -50;
-        drawMolecule(m.x, m.y, m.r, m.type, 0.06);
+        drawMolecule(m.x, m.y, m.r, m.type, 0.09);
       });
 
       animationFrameId = requestAnimationFrame(render);
@@ -194,7 +194,7 @@ export const ParticleCanvas: React.FC = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 opacity-50"
+      className="fixed inset-0 pointer-events-none z-0 opacity-60"
     />
   );
 };

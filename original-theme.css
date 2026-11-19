@@ -1,0 +1,467 @@
+/* ==========================================================================
+   ORIGINAL THEME BACKUP STYLESHEET — Kalaiyarasan P. Biotechnology Portfolio
+   Extracted verbatim from /src/index.css, /index.html, and /src/components/*
+   Stack: React 19 + TypeScript + Vite 6 + Tailwind CSS v4
+   ========================================================================== */
+
+/* Google Fonts Import (loaded via <link> in /index.html) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Core Palette (from /src/index.css :root) */
+  --dark: #0F172A;              /* Primary page canvas & dark CTA text */
+  --card: #1E293B;              /* Card & surface background */
+  --border: #334155;            /* Hairline card, nav & footer borders */
+  --em: #10B981;                /* Primary Emerald Accent */
+  --em-l: #34D399;              /* Light Emerald (hover states, highlights, skill pills) */
+  --em-d: #059669;              /* Dark Emerald (gradient endpoints) */
+  --white: #ffffff;             /* Primary text & headings */
+  --t2: #CBD5E1;                /* Secondary body copy, nav links, contact values */
+  --t3: #94A3B8;                /* Muted descriptions, metadata, footer copy */
+
+  /* Extended Surface & Overlay Tokens (from component Tailwind classes) */
+  --nav-bg: rgba(15, 23, 42, 0.95);
+  --mobile-drawer-bg: rgba(15, 23, 42, 0.99);
+  --section-tint-subtle: rgba(255, 255, 255, 0.018); /* Skills & Experience sections */
+  --section-tint-cert: rgba(20, 40, 30, 0.30);       /* #14281E/30 on Certifications */
+  --footer-bg: rgba(0, 0, 0, 0.35);                  /* bg-black/35 on Footer */
+  --panel-inset-bg: rgba(15, 23, 42, 0.35);          /* Expanded certification drawer */
+
+  /* Alpha Accent Tokens */
+  --em-04: rgba(16, 185, 129, 0.04);
+  --em-06: rgba(16, 185, 129, 0.06);
+  --em-08: rgba(16, 185, 129, 0.08);
+  --em-09: rgba(16, 185, 129, 0.09);
+  --em-10: rgba(16, 185, 129, 0.10);
+  --em-12: rgba(16, 185, 129, 0.12);
+  --em-15: rgba(16, 185, 129, 0.15);
+  --em-20: rgba(16, 185, 129, 0.20);
+  --em-22: rgba(16, 185, 129, 0.22);
+  --em-25: rgba(16, 185, 129, 0.25);
+  --em-30: rgba(16, 185, 129, 0.30);
+  --em-40: rgba(16, 185, 129, 0.40);
+  --em-70: rgba(16, 185, 129, 0.70);
+  --em-80: rgba(16, 185, 129, 0.80);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Layout & Spacing */
+  --nav-height: 60px;
+  --nav-max-width: 1200px;
+  --container-max-width: 1100px;
+  --gutter-x: 5%;
+  --section-py: 90px;
+
+  /* Border Radii */
+  --radius-xs: 5px;             /* Year pills, domain tags, tool tags */
+  --radius-sm: 7px;             /* Primary/Outline buttons, highlight toggles */
+  --radius-md: 8px;             /* Project summary callout */
+  --radius-lg: 10px;            /* Expanded highlights list box */
+  --radius-card-sm: 11px;       /* Info cards, contact rows, social icon squares */
+  --radius-card-md: 12px;       /* Education cards, certification cards */
+  --radius-card-skill: 13px;    /* Technical skill category cards */
+  --radius-card-lg: 14px;       /* Experience, Project, Achievement cards */
+  --radius-card-xl: 15px;       /* Resume download card */
+  --radius-pill: 9999px;        /* Welcome tag, interest badges, portrait ring */
+
+  /* Shadows */
+  --shadow-cta-hover: 0 10px 30px rgba(16, 185, 129, 0.30);
+  --shadow-cert-btn-hover: 0 8px 20px rgba(16, 185, 129, 0.28);
+  --shadow-cert-card-hover: 0 10px 24px rgba(16, 185, 129, 0.08);
+  --shadow-cert-card-active: 0 14px 34px rgba(16, 185, 129, 0.14);
+  --shadow-achievement-hover: 0 16px 40px rgba(16, 185, 129, 0.12);
+}
+
+/* ==========================================================================
+   BASE DOCUMENT & TYPOGRAPHY
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.3);
+  color: var(--white);
+}
+
+.font-serif-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-body);
+}
+
+/* ==========================================================================
+   BIOTECHNOLOGY SVG BACKGROUND PATTERNS & TEXTURES
+   ========================================================================== */
+
+.bg-dna {
+  position: relative;
+  overflow: hidden;
+}
+.bg-dna::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='20' fill='none' stroke='%2310B981' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='%2310B981' stroke-width='.5'/%3E%3Cline x1='10' y1='30' x2='50' y2='30' stroke='%2310B981' stroke-width='.5'/%3E%3Cline x1='30' y1='10' x2='30' y2='50' stroke='%2310B981' stroke-width='.5'/%3E%3C/svg%3E");
+  background-size: 60px 60px;
+}
+
+.bg-helix {
+  position: relative;
+  overflow: hidden;
+}
+.bg-helix::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cellipse cx='40' cy='20' rx='18' ry='8' fill='none' stroke='%2310B981' stroke-width='1'/%3E%3Cellipse cx='40' cy='40' rx='18' ry='8' fill='none' stroke='%2310B981' stroke-width='.6'/%3E%3Cellipse cx='40' cy='60' rx='18' ry='8' fill='none' stroke='%2310B981' stroke-width='1'/%3E%3Cline x1='22' y1='20' x2='22' y2='60' stroke='%2310B981' stroke-width='.5'/%3E%3Cline x1='58' y1='20' x2='58' y2='60' stroke='%2310B981' stroke-width='.5'/%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.bg-hex {
+  position: relative;
+  overflow: hidden;
+}
+.bg-hex::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='80'%3E%3Cpolygon points='35,2 65,18 65,52 35,68 5,52 5,18' fill='none' stroke='%2310B981' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 70px 80px;
+}
+
+.bg-atom {
+  position: relative;
+  overflow: hidden;
+}
+.bg-atom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='50' cy='50' r='4' fill='%2310B981'/%3E%3Cellipse cx='50' cy='50' rx='35' ry='15' fill='none' stroke='%2310B981' stroke-width='.8'/%3E%3Cellipse cx='50' cy='50' rx='35' ry='15' fill='none' stroke='%2310B981' stroke-width='.8' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='35' ry='15' fill='none' stroke='%2310B981' stroke-width='.8' transform='rotate(120 50 50)'/%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+
+.hero-glitch-name {
+  display: inline-block;
+  position: relative;
+}
+.hero-glitch-name::before,
+.hero-glitch-name::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.hero-glitch-name::before {
+  color: #10B981;
+  animation: glitch1 5s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+.hero-glitch-name::after {
+  color: rgba(16, 185, 129, 0.4);
+  animation: glitch2 5s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitch1 {
+  0%, 88%, 100% { transform: none; }
+  90% { transform: translateX(-4px); }
+  93% { transform: translateX(4px); }
+  96% { transform: translateX(-2px); }
+}
+
+@keyframes glitch2 {
+  0%, 88%, 100% { transform: none; }
+  90% { transform: translateX(4px); }
+  93% { transform: translateX(-4px); }
+  96% { transform: translateX(2px); }
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-blink-cursor {
+  animation: blinkCursor 1s step-end infinite;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.photo-conic-ring {
+  background: conic-gradient(#10B981, #059669, #0F172A, #10B981);
+  animation: spinSlow 8s linear infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+/* Scroll Reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .photo-conic-ring,
+  .hero-glitch-name::before,
+  .hero-glitch-name::after {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   STANDALONE REUSABLE COMPONENT STYLE REFERENCE
+   (Exact non-Tailwind equivalents for theme restoration outside Tailwind)
+   ========================================================================== */
+
+.theme-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+
+.theme-navbar-inner {
+  max-width: var(--nav-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter-x);
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.theme-nav-brand {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--em);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.theme-nav-brand:hover {
+  color: var(--em-l);
+}
+
+.theme-nav-link {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--t2);
+  text-decoration: none;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.theme-nav-link:hover,
+.theme-nav-link.is-active {
+  color: var(--em);
+  border-bottom-color: var(--em);
+}
+
+.theme-section {
+  padding: var(--section-py) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.theme-section-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter-x);
+}
+
+.theme-section-eyebrow {
+  font-size: 0.72rem;
+  color: var(--em);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.theme-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 2.5rem;
+  color: var(--white);
+}
+
+.theme-btn-primary {
+  background-color: var(--em);
+  color: var(--dark);
+  padding: 0.75rem 26px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.theme-btn-primary:hover {
+  background-color: var(--em-l);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.theme-btn-outline {
+  border: 1.5px solid var(--em);
+  color: var(--em);
+  background: transparent;
+  padding: 0.75rem 26px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.theme-btn-outline:hover {
+  background-color: var(--em-10);
+  transform: translateY(-2px);
+}
+
+.theme-card-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card-lg);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.theme-card-surface::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--em), var(--em-d));
+}
+.theme-card-surface:hover {
+  border-color: var(--em);
+  transform: translateY(-4px);
+}
+
+.theme-skill-pill {
+  background-color: var(--em-09);
+  border: 1px solid var(--em-22);
+  color: var(--em-l);
+  font-size: 0.74rem;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.theme-social-tile {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-card-sm);
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.theme-social-tile:hover {
+  border-color: var(--em);
+  transform: translateY(-4px);
+  background-color: var(--em-10);
+}
+
+.theme-resume-card {
+  background: linear-gradient(to bottom right, rgba(16, 185, 129, 0.10), rgba(16, 185, 129, 0.04));
+  border: 1.5px solid var(--em);
+  border-radius: var(--radius-card-xl);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.theme-footer {
+  position: relative;
+  z-index: 10;
+  background-color: var(--footer-bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 2rem var(--gutter-x);
+  color: var(--t3);
+  font-size: 0.8rem;
+}
