@@ -33,7 +33,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject 
           {PROJECTS.map((project, idx) => {
             const isOpen = !!expandedIds[project.id];
             return (
-              <Reveal key={project.id} delayMs={(idx * 100) as 0 | 100}>
+              <Reveal key={project.id} delayMs={Math.min(idx * 100, 300)}>
                 <div className="bg-[#F8FBFC] border border-[#D8EAE6] shadow-[0_4px_20px_rgba(6,59,59,0.04)] rounded-[14px] p-8 relative overflow-hidden transition-all duration-200 hover:border-[#087F68] hover:-translate-y-1 before:content-[''] before:absolute before:top-0 before:inset-x-0 before:h-[3px] before:bg-gradient-to-r before:from-[#063B3B] before:to-[#087F68]">
                   {project.badge && (
                     <div className="inline-flex items-center gap-1.5 bg-[#E8F7F4] border border-[#A7D8C9] text-[#063B3B] text-[0.7rem] font-bold tracking-[0.1em] py-1 px-3 rounded-[20px] mb-2.5 uppercase">

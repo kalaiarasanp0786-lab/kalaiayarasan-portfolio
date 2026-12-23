@@ -264,6 +264,38 @@ export const PROJECTS: ProjectItem[] = [
     linkUrl: 'https://linkjar.cc/d42156fe/',
     linkLabel: '🔗 View Project',
   },
+  {
+    id: 'microbial-alkaloids-breast-cancer',
+    badge: '🔬 Final-Year Mini Project',
+    type: 'My Role: Team Leader',
+    title:
+      'Computational Evaluation of Microbial Alkaloids as Potential Anticancer Agents for Human Breast Cancer',
+    objective:
+      'To isolate and characterize a fluorescent Pseudomonas-like bacterial isolate from rhizosphere soil, analyze its crude ethyl acetate extract using GC-MS and FTIR, and computationally evaluate tryptanthrin against three breast cancer-associated protein targets (HER2, ERα and PR) through molecular docking.',
+    summaryLabel: '📊 Research Outcome:',
+    summaryText:
+      'HER2 showed the most favourable predicted binding energy among the three selected protein targets. The findings provide preliminary computational insights into tryptanthrin–protein interactions and require further experimental validation.',
+    expandLabel: 'View Project Highlights',
+    highlights: [
+      'Isolated and characterized a fluorescent Pseudomonas-like bacterial isolate from rhizosphere soil.',
+      'Prepared crude ethyl acetate extract for microbial metabolite analysis.',
+      'Identified 36 chromatographic peaks using Gas Chromatography–Mass Spectrometry (GC-MS).',
+      'Analysed functional groups in the extract using Fourier Transform Infrared Spectroscopy (FTIR).',
+      'Performed molecular docking of tryptanthrin against three breast cancer-associated protein targets: HER2, ERα and PR.',
+      'Compared predicted binding energies to evaluate potential protein–ligand interactions.',
+    ],
+    tags: [
+      'Microbial Isolation and Characterization',
+      'Ethyl Acetate Extraction',
+      'GC-MS and FTIR Analysis',
+      'Molecular Docking',
+      'Protein–Ligand Interaction Analysis',
+    ],
+    tools: ['AutoDock Tools Version 1.5.6', 'PyMOL'],
+    linkUrl:
+      'https://pdftourl.net/files/1797934559899-2598f839-a9b7-47fe-ba3f-baf2b64fc58c.pdf',
+    linkLabel: '📄 View Project Report',
+  },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
