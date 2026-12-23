@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
-import { ChevronDown, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { Reveal } from './Reveal';
 
-export const ProjectsSection: React.FC = () => {
+interface ProjectsSectionProps {
+  onOpenProject?: (slug: string) => void;
+}
+
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onOpenProject }) => {
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (id: string) => {
@@ -102,7 +106,7 @@ export const ProjectsSection: React.FC = () => {
 
                   {/* Bioinformatics / Analytics Tools */}
                   {project.tools && project.tools.length > 0 && (
-                    <div className="mb-4">
+                    <div className={project.linkUrl || project.detailSlug ? 'mb-4' : ''}>
                       <div className="text-[0.7rem] text-[#52676B] font-bold tracking-[0.1em] uppercase mb-2">
                         Tools Used
                       </div>
@@ -119,17 +123,28 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                   )}
 
-                  {project.linkUrl && (
+                  {(project.linkUrl || project.detailSlug) && (
                     <div className="flex flex-wrap gap-3 mt-5">
-                      <a
-                        href={project.linkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="bg-[#063B3B] text-[#F8FBFC] py-2.5 px-5 rounded-[7px] font-bold text-[0.85rem] inline-flex items-center gap-2 transition-all duration-200 hover:bg-[#042B2B] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(6,59,59,0.22)] whitespace-nowrap"
-                      >
-                        <span>{project.linkLabel || 'View Project'}</span>
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
+                      {project.detailSlug ? (
+                        <button
+                          type="button"
+                          onClick={() => onOpenProject?.(project.detailSlug!)}
+                          className="bg-[#063B3B] text-[#F8FBFC] py-2.5 px-5 rounded-[7px] font-bold text-[0.85rem] inline-flex items-center gap-2 border-none cursor-pointer transition-all duration-200 hover:bg-[#042B2B] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(6,59,59,0.22)] whitespace-nowrap"
+                        >
+                          <span>{project.linkLabel || '🔗 View Project'}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      ) : (
+                        <a
+                          href={project.linkUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="bg-[#063B3B] text-[#F8FBFC] py-2.5 px-5 rounded-[7px] font-bold text-[0.85rem] inline-flex items-center gap-2 transition-all duration-200 hover:bg-[#042B2B] hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(6,59,59,0.22)] whitespace-nowrap"
+                        >
+                          <span>{project.linkLabel || 'View Project'}</span>
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
                     </div>
                   )}
                 </div>

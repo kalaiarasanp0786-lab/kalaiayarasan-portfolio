@@ -43,6 +43,7 @@ export interface ProjectItem {
   tools?: string[];
   linkUrl?: string;
   linkLabel?: string;
+  detailSlug?: string;
 }
 
 export interface CertificationItem {
